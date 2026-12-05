@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="Code/Code.csproj" />
-  <Project Path="EmailService/EmailService.csproj" />
-</Solution>
