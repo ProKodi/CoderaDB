@@ -12,9 +12,15 @@ services:
 
     volumes:
       - postgres_data:/var/lib/postgresql
+      - type: bind
+        source: "./Docs/3) Команды на создание БД.sql"
+        target: /docker-entrypoint-initdb.d/10-create-codera.sql
+        read_only: true
+        bind:
+          create_host_path: false
 
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d codera"]
       interval: 10s
       timeout: 5s
       retries: 5

@@ -1,27 +1,29 @@
 -- PostgreSQL 18. Источник: Docs/2) ER диаграмма.drawio.
 -- В диаграмме фактически 5 таблиц, 24 поля и 4 внешних ключа.
--- Скрипт предназначен для первоначального создания базы.
---
--- БЛОК 1. Выполнить отдельно, подключившись к базе postgres.
--- В DataGrip должен быть включён Auto-commit: CREATE DATABASE нельзя
--- выполнять внутри транзакции.
+-- Скрипт psql автоматически выполняется образом postgres при первом запуске
+-- контейнера с пустым томом данных через /docker-entrypoint-initdb.d.
+-- Для ручного запуска из корня проекта:
+-- psql -h localhost -p 5432 -U postgres -d postgres -f "Docs/3) Команды на создание БД.sql"
+-- Весь файл выполняется через psql: он содержит команды \gexec и \connect.
+-- Скрипт предназначен для первоначального создания схемы, а не для миграций.
 
-drop database if exists codera;
+\set ON_ERROR_STOP on
+\encoding UTF8
 
-CREATE DATABASE codera
-    WITH TEMPLATE = template0
-         ENCODING = 'UTF8';
+-- При POSTGRES_DB=codera образ postgres уже создаёт эту базу самостоятельно.
+-- CREATE DATABASE выполняется вне транзакции и только при отсутствии базы.
+SELECT 'CREATE DATABASE codera WITH TEMPLATE = template0 ENCODING = ''UTF8'''
+WHERE NOT EXISTS (SELECT 1 FROM pg_database WHERE datname = 'codera')
+\gexec
 
--- БЛОК 2. Перед выполнением переключить подключение на базу codera.
--- В psql переключение выполняется командой: \connect codera
--- Затем выполнить весь оставшийся текст, от BEGIN до COMMIT.
+\connect codera
 
 BEGIN;
 
 DO $$
 BEGIN
     IF current_database() <> 'codera' THEN
-        RAISE EXCEPTION 'Переключите подключение на базу codera и выполните блок 2.';
+        RAISE EXCEPTION 'Схема должна создаваться в базе codera.';
     END IF;
 END;
 $$;
