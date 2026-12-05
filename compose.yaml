@@ -13,7 +13,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql
       - type: bind
-        source: "./Docs/3) Команды на создание БД.sql"
+        source: "./create_db.sql"
         target: /docker-entrypoint-initdb.d/10-create-codera.sql
         read_only: true
         bind:
