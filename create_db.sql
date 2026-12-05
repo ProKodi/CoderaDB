@@ -12,7 +12,7 @@
 
 -- При POSTGRES_DB=codera образ postgres уже создаёт эту базу самостоятельно.
 -- CREATE DATABASE выполняется вне транзакции и только при отсутствии базы.
-SELECT 'CREATE DATABASE codera WITH TEMPLATE = template0 ENCODING = ''UTF8'''
+SELECT 'CREATE DATABASE codera ENCODING = ''UTF8'''
 WHERE NOT EXISTS (SELECT 1 FROM pg_database WHERE datname = 'codera')
 \gexec
 
